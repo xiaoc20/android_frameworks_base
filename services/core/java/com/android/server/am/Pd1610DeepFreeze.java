@@ -51,7 +51,7 @@ import java.util.Set;
  *
  * SHIPPED OFF. 总闸关闭时本类不做任何判定，冻结器行为与补丁前逐字节一致。
  *
- *   persist.sys.pd1610.deepfreeze        = false  # 总闸（默认关）
+ *   persist.sys.pd1610.deepfreeze        = true   # 总闸（默认开，10-20 用户要求）
  *   persist.sys.pd1610.deepfreeze_allow  = ""     # 逗号分隔包名，追加允许名单
  *
  * 允许名单里的包，其进程会走「深度冻结」那套规则（见 AppFreezer.freezeProcess）：
@@ -151,7 +151,7 @@ final class Pd1610DeepFreeze {
         if (now < sArmedNextRead) {
             return sArmedCache;
         }
-        final boolean armed = SystemProperties.getBoolean(ARM_PROP, false);
+        final boolean armed = SystemProperties.getBoolean(ARM_PROP, true);
         sArmedCache = armed;
         sArmedNextRead = now + PROP_TTL_MS;
         return armed;

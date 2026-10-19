@@ -54,7 +54,7 @@ import java.util.Set;
  * SHIPPED OFF. 总闸关闭时，本类**一次白名单 IO、一次判定都不做** ——
  * 行为与打补丁前逐字节一致。
  *
- *   persist.sys.pd1610.autostart_gate     = false  # 总闸（默认关）
+ *   persist.sys.pd1610.autostart_gate     = true   # 总闸（默认开，10-20 用户要求）
  *   persist.sys.pd1610.autostart_provider = false  # Provider 侧子闸（默认关）
  *   persist.sys.pd1610.autostart_allow    = ""     # 逗号分隔包名，追加白名单
  *
@@ -191,7 +191,7 @@ final class Pd1610AutostartGate {
     static boolean shouldBlockBroadcastWakeup(ActivityManagerService svc, int uid,
             String packageName, String processName, int targetSdkVersion, BroadcastRecord r) {
 
-        if (!SystemProperties.getBoolean(GATE_PROP, false)) {
+        if (!SystemProperties.getBoolean(GATE_PROP, true)) {
             return false;   // 总闸关：一次判定都不做
         }
         if (isAlwaysAllowedBroadcast(r)) {
@@ -219,7 +219,7 @@ final class Pd1610AutostartGate {
     static boolean shouldBlockProviderStart(ActivityManagerService svc, int uid,
             String packageName, String processName, int targetSdkVersion) {
 
-        if (!SystemProperties.getBoolean(GATE_PROP, false)) {
+        if (!SystemProperties.getBoolean(GATE_PROP, true)) {
             return false;
         }
         if (!SystemProperties.getBoolean(PROVIDER_PROP, false)) {
